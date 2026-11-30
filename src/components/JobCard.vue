@@ -6,7 +6,6 @@ const props = defineProps({ item: Object })
 
 const { starSet, toggleStar } = inject('stars')
 const tokens = inject('tokens')
-const ui = inject('ui')
 
 const open = ref(true)
 
@@ -69,11 +68,8 @@ const prodiList = computed(() => {
       <div class="kv"><b>📍 Lokasi formasi</b><span>{{ item.lokasi_formasi }}</span></div>
       <div class="kv"><b>📝 Jobdesc</b><span>{{ item.jobdesc }}</span></div>
 
-      <Accordion
-        title="Nama pendidikan yang diterima"
-        :count="prodiList.length"
-        :default-open="ui.openProdi"
-      >
+      <!-- tertutup secara default, user membuka manual -->
+      <Accordion title="Nama pendidikan yang diterima" :count="prodiList.length">
         <div
           v-for="(p, i) in prodiList"
           :key="i"

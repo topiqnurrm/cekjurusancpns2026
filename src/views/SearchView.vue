@@ -14,6 +14,8 @@ const ev = computed(() => events.find((e) => e.slug === props.slug))
 const rows = shallowRef([])
 const loading = ref(true)
 const source = ref('')
+const savedAt = ref(null)
+const formatTime = (t) => (t ? new Date(t).toLocaleString('id-ID') : '-')
 const error = ref('')
 
 // ---------- state filter ----------
@@ -42,7 +44,6 @@ function loadPrefs() {
 const saved = loadPrefs()
 const ui = reactive({
   cols: saved.cols === 1 ? 1 : 3,
-  openProdi: saved.openProdi !== false, // default: terbuka otomatis
 })
 watch(ui, (v) => {
   try {
@@ -59,9 +60,18 @@ const { ids: starIds, set: starSet, toggle: toggleStar } = useStars(props.slug)
 onMounted(async () => {
   try {
     if (ev.value) {
-      const res = await loadEvent(ev.value)
-      rows.value = res.rows
-      source.value = res.source
+      const apply = (data) => {
+        rows.value = data.rows
+        source.value = data.source
+        savedAt.value = data.savedAt
+      }
+      const res = await loadEvent(ev.value, (data) => {
+        apply(data)
+        if (!eventNames.value.includes(evName.value)) {
+          evName.value = eventNames.value[0] || ''
+        }
+      })
+      apply(res)
       const names = eventNames.value
       evName.value = names.includes(ev.value.namaEvent) ? ev.value.namaEvent : names[0] || ''
     }
@@ -330,16 +340,18 @@ const downloadStarMin = () =>
   </div>
 
   <template v-if="ev">
-    <div v-if="loading" class="loading">
-      <div class="spinner"></div>
-      <p>Memuat data formasi…</p>
-    </div>
-    <p v-else-if="error" class="alert-error">{{ error }}</p>
+    <p v-if="error" class="alert-error">{{ error }}</p>
 
     <template v-else>
-      <p class="source" :class="source">
+      <p v-if="!loading" class="source" :class="source">
         <template v-if="source === 'api'">
-          ✅ Sumber data resmi BKN (Real Time sesuai CASN)
+          ✅ Data dari API resmi BKN (diambil {{ formatTime(savedAt) }})
+        </template>
+        <template v-else-if="source === 'cache'">
+          🔄 Data tersimpan ({{ formatTime(savedAt) }}). Memeriksa pembaruan…
+        </template>
+        <template v-else-if="source === 'stale'">
+          ⚠️ Gagal memperbarui. Memakai data tersimpan ({{ formatTime(savedAt) }}).
         </template>
         <template v-else>
           ⚠️ Data resmi BKN sedang bermasalah. Memakai data backup (bisa tidak terbaru).
@@ -452,7 +464,8 @@ const downloadStarMin = () =>
       <section class="results-head">
         <h2 class="step-title"><span class="step">3</span> Hasil</h2>
         <div class="results-bar">
-          <span v-if="active" class="count">
+          <span v-if="loading" class="muted">Memuat data…</span>
+          <span v-else-if="active" class="count">
             <strong>{{ filtered.length }}</strong> formasi di
             <strong>{{ groups.length }}</strong> instansi
           </span>
@@ -472,10 +485,6 @@ const downloadStarMin = () =>
               <button :class="{ on: ui.cols === 1 }" @click="ui.cols = 1">1 kolom</button>
               <button :class="{ on: ui.cols === 3 }" @click="ui.cols = 3">3 kolom</button>
             </div>
-            <label class="chk">
-              <input v-model="ui.openProdi" type="checkbox" />
-              Buka daftar pendidikan otomatis
-            </label>
           </div>
 
           <div class="toolbar">
@@ -498,8 +507,14 @@ const downloadStarMin = () =>
         </div>
       </details>
 
+      <!-- sedang memuat -->
+      <div v-if="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Memuat data formasi… kamu sudah bisa mengetik jurusan.</p>
+      </div>
+
       <!-- belum mencari -->
-      <div v-if="!active" class="empty">
+      <div v-else-if="!active" class="empty">
         <div class="empty-ico">👆</div>
         <h3>Mulai dari mengetik jurusan</h3>
         <p>

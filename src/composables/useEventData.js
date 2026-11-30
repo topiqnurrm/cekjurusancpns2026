@@ -13,17 +13,18 @@ async function fetchJson(url, timeoutMs) {
   }
 }
 
-function processRows(raw, ev) {
-  const rows = raw
-    .filter((r) => r.nama_event === ev.namaEvent)
-    .map((r) => ({
-      ...r,
-      // daftar prodi huruf kecil, dicek satu per satu saat pencarian
-      _prodi: (r.nama_pendidikan || '')
-        .split('|')
-        .map((x) => x.trim().toLowerCase())
-        .filter(Boolean),
-    }))
+// Semua event disimpan. Pemilihan event dilakukan lewat dropdown di halaman.
+function processRows(raw) {
+  const rows = raw.map((r) => ({
+    ...r,
+    // field bantu pencarian (huruf kecil)
+    _prodi: (r.nama_pendidikan || '')
+      .split('|')
+      .map((x) => x.trim().toLowerCase())
+      .filter(Boolean),
+    _jabatan: (r.nama_jabatan || '').toLowerCase(),
+    _lokasi: (r.lokasi_formasi || '').toLowerCase(),
+  }))
   if (!rows.length) throw new Error('Data kosong / format tidak sesuai')
   return rows
 }
@@ -36,7 +37,7 @@ export async function loadEvent(ev) {
 
   for (const url of ev.apiUrls) {
     try {
-      result = { rows: processRows(await fetchJson(url, 8000), ev), source: 'api' }
+      result = { rows: processRows(await fetchJson(url, 8000)), source: 'api' }
       break
     } catch (e) {
       console.warn('API gagal (' + url + '):', e.message)
@@ -45,7 +46,7 @@ export async function loadEvent(ev) {
 
   if (!result) {
     result = {
-      rows: processRows(await fetchJson(ev.backupUrl, 30000), ev),
+      rows: processRows(await fetchJson(ev.backupUrl, 30000)),
       source: 'backup',
     }
   }

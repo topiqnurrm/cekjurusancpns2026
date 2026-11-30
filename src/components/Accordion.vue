@@ -1,7 +1,17 @@
 <script setup>
-import { ref } from 'vue'
-defineProps({ title: String, count: Number })
-const open = ref(false)
+import { ref, watch } from 'vue'
+
+const props = defineProps({
+  title: String,
+  count: Number,
+  defaultOpen: { type: Boolean, default: false },
+})
+
+const open = ref(props.defaultOpen)
+watch(
+  () => props.defaultOpen,
+  (v) => (open.value = v)
+)
 </script>
 
 <template>

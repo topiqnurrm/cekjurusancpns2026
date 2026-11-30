@@ -15,9 +15,12 @@ watch(
 </script>
 
 <template>
-  <div class="acc">
-    <button class="acc-head" @click="open = !open">
-      <span>{{ open ? '▾' : '▸' }} {{ title }}</span>
+  <div class="acc" :class="{ open }">
+    <button class="acc-head" :aria-expanded="open" @click="open = !open">
+      <span class="acc-title">
+        <span class="chev" :class="{ on: open }">›</span>
+        {{ title }}
+      </span>
       <span v-if="count != null" class="badge">{{ count }}</span>
     </button>
     <div v-if="open" class="acc-body"><slot /></div>

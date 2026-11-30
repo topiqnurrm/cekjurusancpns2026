@@ -33,31 +33,44 @@ const prodiList = computed(() => {
 </script>
 
 <template>
-  <article class="card">
+  <article class="card" :class="{ starred: starSet.has(item.id) }">
     <div class="card-head">
       <button class="card-title" @click="open = !open">
-        {{ open ? '▾' : '▸' }} {{ item.nama_jabatan }}
+        <span class="chev" :class="{ on: open }">›</span>
+        {{ item.nama_jabatan }}
       </button>
       <button
         class="star"
         :class="{ on: starSet.has(item.id) }"
-        :title="starSet.has(item.id) ? 'Hapus bintang' : 'Beri bintang'"
+        :title="starSet.has(item.id) ? 'Hapus bintang' : 'Simpan dengan bintang'"
         @click="toggleStar(item.id)"
       >
         {{ starSet.has(item.id) ? '★' : '☆' }}
       </button>
     </div>
-    <div class="meta">{{ item.instansi }} · {{ item.jenis_formasi }}</div>
+
+    <div class="chips-row">
+      <span class="tag tag-blue">{{ item.jenis_formasi }}</span>
+      <span class="tag">{{ item.instansi }}</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <small>Jumlah formasi</small>
+        <strong>👥 {{ item.jumlah }}</strong>
+      </div>
+      <div class="stat">
+        <small>Penghasilan</small>
+        <strong>💰 {{ rp(item.penghasilan_min) }} – {{ rp(item.penghasilan_max) }}</strong>
+      </div>
+    </div>
 
     <div v-if="open" class="card-body">
-      <div class="kv"><b>Lokasi formasi</b><span>{{ item.lokasi_formasi }}</span></div>
-      <div class="kv"><b>Jumlah</b><span>{{ item.jumlah }}</span></div>
-      <div class="kv"><b>Jobdesc</b><span>{{ item.jobdesc }}</span></div>
-      <div class="kv"><b>Penghasilan min</b><span>{{ rp(item.penghasilan_min) }}</span></div>
-      <div class="kv"><b>Penghasilan max</b><span>{{ rp(item.penghasilan_max) }}</span></div>
+      <div class="kv"><b>📍 Lokasi formasi</b><span>{{ item.lokasi_formasi }}</span></div>
+      <div class="kv"><b>📝 Jobdesc</b><span>{{ item.jobdesc }}</span></div>
 
       <Accordion
-        title="Nama pendidikan"
+        title="Nama pendidikan yang diterima"
         :count="prodiList.length"
         :default-open="ui.openProdi"
       >
@@ -67,7 +80,7 @@ const prodiList = computed(() => {
           class="row"
           :class="{ match: p.match }"
         >
-          • {{ p.name }}
+          {{ p.name }}
         </div>
       </Accordion>
     </div>

@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    {
+      "source": "/api-bkn/:path*",
+      "destination": "https://api-rekrutmen.bkn.go.id/portal/api/:path*"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

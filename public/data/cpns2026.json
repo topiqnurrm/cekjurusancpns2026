@@ -1,0 +1,167 @@
+[
+  {
+    "id": "c6a4905b-e910-4af1-966c-efb1a68bd4a6",
+    "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "rekrutmen_id": "2ebb3c7c-e7db-11f1-961f-005056b4b9fa",
+    "instansi": "Badan Gizi Nasional",
+    "jenis_pengadaan": "CPNS",
+    "jenis_formasi": "UMUM",
+    "periode": 1,
+    "jabatan_kode": "JP4291044",
+    "nama_jabatan": "PENELAAH TEKNIS KEBIJAKAN",
+    "group_pendidikan": "Diploma IV | S-1/Sarjana",
+    "nama_pendidikan": "D-IV AKUNTANSI | S-1 SISTEM INFORMASI | S-1 TEKNIK INFORMATIKA | S-1 AKUNTANSI | S-1 ILMU EKONOMI | S-1 EKONOMI | S-1 MANAJEMEN | S-1 HUKUM | S-1 EKONOMI PEMBANGUNAN | S-1 TEKNOLOGI INFORMASI | S-1 ADMINISTRASI PUBLIK | S-1 ILMU HUKUM | S-1 ILMU PEMERINTAHAN",
+    "lokasi_formasi": "Badan Gizi Nasional | KPPG Kelas II Subulussalam | Subbagian Tata Usaha KPPG Kelas II Subulussalam",
+    "is_disabilitas": "0",
+    "jumlah": 3,
+    "usia_min": 18,
+    "usia_max": 35,
+    "jobdesc": "Melakukan penelaahan teknis kebijakan, pengumpulan dan pengolahan data, serta penyusunan bahan rekomendasi di bidang urusan tata usaha, kepegawaian, keuangan, kearsipan, rumah tangga, dan pelaporan pada KPPG Kelas II Subulussalam, Badan Gizi Nasional, sesuai uraian tugas jabatan pelaksana.",
+    "penghasilan_min": 6360320,
+    "penghasilan_max": 7700650,
+    "is_butuh_str": null,
+    "persyaratan": [
+      {
+        "id": "85a205d6-6feb-4923-90a8-32001989e779",
+        "nama": "Surat Pernyataan Kesediaan Penempatan",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "de7b4e8b-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "de7be969-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      }
+    ]
+  },
+  {
+    "id": "c6aa1b15-7f9d-42eb-b91e-99be191d4b90",
+    "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "rekrutmen_id": "2ebb3c7c-e7db-11f1-961f-005056b4b9fa",
+    "instansi": "Badan Gizi Nasional",
+    "jenis_pengadaan": "CPNS",
+    "jenis_formasi": "UMUM",
+    "periode": 1,
+    "jabatan_kode": "JP4291044",
+    "nama_jabatan": "PENELAAH TEKNIS KEBIJAKAN",
+    "group_pendidikan": "Diploma IV | S-1/Sarjana",
+    "nama_pendidikan": "D-IV GIZI DAN DIETETIKA | D-IV AKUNTANSI | S-1 SISTEM INFORMASI | S-1 ADMINISTRASI NEGARA | S-1 MATEMATIKA | S-1 AKUNTANSI | S-1 GIZI | S-1 MANAJEMEN | S-1 KESEHATAN MASYARAKAT | S-1 ILMU KOMPUTER | S-1 STATISTIKA | S-1 ILMU KOMUNIKASI | S-1 EKONOMI PEMBANGUNAN | S-1 TEKNOLOGI PANGAN | S-1 INFORMATIKA | S-1 ILMU HUKUM | S-1 ILMU PEMERINTAHAN",
+    "lokasi_formasi": "Badan Gizi Nasional | KPPG Kelas I Jawa Tengah | Bidang Layanan Pemenuhan Gizi",
+    "is_disabilitas": "0",
+    "jumlah": 1,
+    "usia_min": 18,
+    "usia_max": 35,
+    "jobdesc": "Melakukan penelaahan teknis kebijakan, pengumpulan dan pengolahan data, serta penyusunan bahan rekomendasi di bidang koordinasi dan pengelolaan layanan pemenuhan gizi, kerja sama pelayanan, serta sistem informasi pemenuhan gizi pada KPPG Kelas I Jawa Tengah, Badan Gizi Nasional, sesuai uraian tugas jabatan pelaksana.",
+    "penghasilan_min": 6360320,
+    "penghasilan_max": 7700650,
+    "is_butuh_str": null,
+    "persyaratan": [
+      {
+        "id": "85a205d6-6feb-4923-90a8-32001989e779",
+        "nama": "Surat Pernyataan Kesediaan Penempatan",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "de7b4e8b-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "de7be969-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      }
+    ]
+  },
+  {
+    "id": "c6d4dadb-18d5-45ae-b66c-f66a136ac1ae",
+    "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "rekrutmen_id": "2ebb3c7c-e7db-11f1-961f-005056b4b9fa",
+    "instansi": "Badan Gizi Nasional",
+    "jenis_pengadaan": "CPNS",
+    "jenis_formasi": "LULUSAN TERBAIK",
+    "periode": 1,
+    "jabatan_kode": "JF0042001",
+    "nama_jabatan": "Analis Kebijakan Ahli Pertama",
+    "group_pendidikan": "Diploma IV | S-1/Sarjana",
+    "nama_pendidikan": "D-IV GIZI DAN DIETETIKA | S-1 ADMINISTRASI NEGARA | S-1 AKUNTANSI | S-1 GIZI | S-1 KESEHATAN MASYARAKAT | S-1 STATISTIKA | S-1 EKONOMI PEMBANGUNAN | S-1 TEKNOLOGI PANGAN | S-1 ADMINISTRASI PUBLIK",
+    "lokasi_formasi": "Badan Gizi Nasional | Deputi Bidang Pemantauan dan Pengawasan | Direktorat Pemantauan dan Pengawasan Wilayah I",
+    "is_disabilitas": "0",
+    "jumlah": 1,
+    "usia_min": 18,
+    "usia_max": 35,
+    "jobdesc": "Melaksanakan kajian dan analisis kebijakan, termasuk pengumpulan dan pengolahan data, penyusunan rekomendasi, serta advokasi kebijakan di bidang pemenuhan gizi nasional di lingkungan Badan Gizi Nasional sesuai uraian kegiatan jenjang Ahli Pertama.",
+    "penghasilan_min": 6903680,
+    "penghasilan_max": 8734850,
+    "is_butuh_str": null,
+    "persyaratan": [
+      {
+        "id": "85a205d6-6feb-4923-90a8-32001989e779",
+        "nama": "Surat Pernyataan Kesediaan Penempatan",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "de787527-e980-11f1-bd99-005056b4a4bf",
+        "nama": "\u003Cb\u003EBukti predikat lulusan terbaik (cum laude)\u003C/b\u003E; dan \u003Cb\u003EBukti akreditasi\u003C/b\u003E perguruan tinggi \u003Cb\u003Edan\u003C/b\u003E program studi masing-masing \u003Cb\u003EA/Unggul\u003C/b\u003E pada saat tanggal kelulusan dari PDDikti/BAN-PT/LAM. Seluruh dokumen digabung dalam 1 (satu) file pdf.",
+        "mandatory": 1,
+        "jenis_formasi_id": "4",
+        "jenis_formasi_nama": "LULUSAN TERBAIK",
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "de7b4e8b-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "de7be969-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      }
+    ]
+  }
+]

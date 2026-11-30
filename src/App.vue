@@ -1,7 +1,6 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <HelloWorld />
+  <div class="container">
+    <router-link to="/" class="brand">Cek Jurusanku</router-link>
+    <router-view />
+  </div>
 </template>

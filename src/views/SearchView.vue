@@ -54,17 +54,18 @@ function buildTree(items, levels) {
   }))
 }
 
-const isDisabilitas = (v) => v === 1 || v === true || v === '1'
+// Hanya kelompokkan per jenis formasi (UMUM, PENYANDANG DISABILITAS, dst.)
+const levels = [(r) => r.jenis_formasi || '-']
 
-const levels = [
-  (r) => (isDisabilitas(r.is_disabilitas) ? 'Disabilitas' : 'Non-Disabilitas'),
-  (r) => r.jenis_formasi || '-',
-]
+const tokens = computed(() => (query.value.length >= 2 ? query.value.split(/\s+/) : []))
 
 const groups = computed(() => {
-  if (query.value.length < 2) return []
-  const tokens = query.value.split(/\s+/)
-  const found = rows.value.filter((r) => tokens.every((tk) => r._edu.includes(tk)))
+  if (!tokens.value.length) return []
+
+  // Lolos hanya jika ADA SATU prodi yang memuat semua kata pencarian
+  const found = rows.value.filter((r) =>
+    r._prodi.some((p) => tokens.value.every((tk) => p.includes(tk)))
+  )
 
   const byInstansi = new Map()
   for (const r of found) {
@@ -108,13 +109,13 @@ const total = computed(() => groups.value.reduce((s, g) => s + g.count, 0))
         placeholder="Ketik jurusan, contoh: komunikasi, informatika, hukum"
       />
 
-      <p v-if="query.length >= 2" class="muted">
+      <p v-if="tokens.length" class="muted">
         {{ total }} formasi di {{ groups.length }} instansi
       </p>
       <p v-else class="muted">Ketik minimal 2 huruf.</p>
 
       <Accordion v-for="g in groups" :key="g.instansi" :title="g.instansi" :count="g.count">
-        <TreeNode v-for="(n, i) in g.tree" :key="i" :node="n" />
+        <TreeNode v-for="(n, i) in g.tree" :key="i" :node="n" :tokens="tokens" />
       </Accordion>
     </template>
   </template>

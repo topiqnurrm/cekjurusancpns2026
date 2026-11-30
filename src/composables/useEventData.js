@@ -16,7 +16,14 @@ async function fetchJson(url, timeoutMs) {
 function processRows(raw, ev) {
   const rows = raw
     .filter((r) => r.nama_event === ev.namaEvent)
-    .map((r) => ({ ...r, _edu: (r.nama_pendidikan || '').toLowerCase() }))
+    .map((r) => ({
+      ...r,
+      // daftar prodi huruf kecil, dicek satu per satu saat pencarian
+      _prodi: (r.nama_pendidikan || '')
+        .split('|')
+        .map((x) => x.trim().toLowerCase())
+        .filter(Boolean),
+    }))
   if (!rows.length) throw new Error('Data kosong / format tidak sesuai')
   return rows
 }

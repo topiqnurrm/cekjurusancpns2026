@@ -25,7 +25,8 @@ const fJabatan = ref('')
 const fLokasi = ref('')
 const fPend = ref('')
 const applied = reactive({ q: '', jab: '', lok: '', pend: '' })
-const withProdi = ref(false)
+const withProdi = ref(false) // download hasil filter (ringkas)
+const withProdiStar = ref(false) // download berbintang (ringkas)
 
 // ---------- preferensi tampilan (disimpan di browser) ----------
 function loadPrefs() {
@@ -110,22 +111,40 @@ const active = computed(
     )
 )
 
-// ---------- opsi dropdown ----------
+// ---------- data bertahap ----------
+// event -> (cocok dengan input jurusan) -> (instansi) -> filter lainnya
 const eventNames = computed(() =>
   [...new Set(rows.value.map((r) => r.nama_event))].filter(Boolean).sort()
 )
 const eventRows = computed(() => rows.value.filter((r) => r.nama_event === evName.value))
+
+// Baris yang cocok dengan input jurusan. Jika input kosong: semua baris event.
+const qRows = computed(() => {
+  const qt = qTokens.value
+  if (!qt.length) return eventRows.value
+  return eventRows.value.filter((r) => r._prodi.some((p) => qt.every((k) => p.includes(k))))
+})
+
+// ---------- opsi dropdown (mengikuti input jurusan) ----------
 const instansiOptions = computed(() =>
-  [...new Set(eventRows.value.map((r) => r.instansi))]
+  [...new Set(qRows.value.map((r) => r.instansi))]
     .filter(Boolean)
     .sort((a, b) => a.localeCompare(b))
 )
 const scopeRows = computed(() =>
-  instansi.value ? eventRows.value.filter((r) => r.instansi === instansi.value) : eventRows.value
+  instansi.value ? qRows.value.filter((r) => r.instansi === instansi.value) : qRows.value
 )
 const jenisOptions = computed(() =>
   [...new Set(scopeRows.value.map((r) => r.jenis_formasi))].filter(Boolean).sort()
 )
+
+// Jika pilihan lama tidak ada lagi setelah input jurusan berubah, reset otomatis
+watch(instansiOptions, (opts) => {
+  if (instansi.value && !opts.includes(instansi.value)) instansi.value = ''
+})
+watch(jenisOptions, (opts) => {
+  if (jenis.value && !opts.includes(jenis.value)) jenis.value = ''
+})
 
 // saran untuk kolom ketik (maks. 100 supaya ringan)
 function suggestRows(field, lowerField, text) {
@@ -161,16 +180,18 @@ const sugPend = computed(() => {
 // ---------- hasil filter ----------
 const filtered = computed(() => {
   if (!active.value) return []
-  const pt = prodiTokens.value
+  const pt = pendTokens.value
   const jt = jabTokens.value
   const lt = lokTokens.value
+  const qt = qTokens.value
   return scopeRows.value.filter(
     (r) =>
       (!jenis.value || r.jenis_formasi === jenis.value) &&
       (!jt.length || jt.every((k) => r._jabatan.includes(k))) &&
       (!lt.length || lt.every((k) => r._lokasi.includes(k))) &&
       // lolos hanya jika ADA SATU prodi yang memuat semua kata
-      (!pt.length || r._prodi.some((p) => pt.every((k) => p.includes(k))))
+      // (input jurusan sudah dicek di qRows, di sini cek gabungan dengan filter pendidikan)
+      (!pt.length || r._prodi.some((p) => pt.every((k) => p.includes(k)) && qt.every((k) => p.includes(k))))
   )
 })
 
@@ -224,13 +245,13 @@ function resetFilters() {
 }
 
 // ---------- download ----------
-function saveJson(data, kind) {
+function saveJson(data, name) {
   const date = new Date().toISOString().slice(0, 10)
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `${props.slug}-${kind}-${date}.json`
+  a.download = `${props.slug}-${name}-${date}.json`
   document.body.appendChild(a)
   a.click()
   a.remove()
@@ -238,14 +259,13 @@ function saveJson(data, kind) {
 }
 
 // Lengkap: semua field asli dari API (termasuk persyaratan, is_butuh_str, dst.)
-function downloadFull() {
-  const data = filtered.value.map(({ _prodi, _jabatan, _lokasi, ...raw }) => raw)
-  saveJson(data, 'lengkap')
+function toFull(list) {
+  return list.map(({ _prodi, _jabatan, _lokasi, ...raw }) => raw)
 }
 
 // Ringkas: hanya yang tampil di web, nama pendidikan opsional
-function downloadMin() {
-  const data = filtered.value.map((r) => {
+function toMin(list, includeProdi) {
+  return list.map((r) => {
     const o = {
       nama_event: r.nama_event,
       instansi: r.instansi,
@@ -256,9 +276,8 @@ function downloadMin() {
       jobdesc: r.jobdesc,
       penghasilan_min: r.penghasilan_min,
       penghasilan_max: r.penghasilan_max,
-      is_disabilitas: r.is_disabilitas,
     }
-    if (withProdi.value) {
+    if (includeProdi) {
       o.nama_pendidikan = (r.nama_pendidikan || '')
         .split('|')
         .map((x) => x.trim())
@@ -266,8 +285,13 @@ function downloadMin() {
     }
     return o
   })
-  saveJson(data, 'ringkas')
 }
+
+const downloadFull = () => saveJson(toFull(filtered.value), 'lengkap')
+const downloadMin = () => saveJson(toMin(filtered.value, withProdi.value), 'ringkas')
+const downloadStarFull = () => saveJson(toFull(starredItems.value), 'berbintang-lengkap')
+const downloadStarMin = () =>
+  saveJson(toMin(starredItems.value, withProdiStar.value), 'berbintang-ringkas')
 </script>
 
 <template>
@@ -280,7 +304,7 @@ function downloadMin() {
         <option v-for="n in eventNames" :key="n" :value="n">{{ n }}</option>
       </select>
       <select v-model="instansi" aria-label="Instansi">
-        <option value="">Semua instansi</option>
+        <option value="">Semua instansi ({{ instansiOptions.length }})</option>
         <option v-for="i in instansiOptions" :key="i" :value="i">{{ i }}</option>
       </select>
     </div>
@@ -307,7 +331,7 @@ function downloadMin() {
         placeholder="Ketik jurusan, contoh: komunikasi, informatika, hukum"
       />
 
-      <!-- filter tambahan -->
+      <!-- filter tambahan (pilihannya mengikuti input jurusan) -->
       <div class="filters">
         <input
           v-model="fJabatan"
@@ -360,8 +384,8 @@ function downloadMin() {
 
       <!-- tampilan -->
       <div class="toolbar">
-        <span class="muted">Tampilan:</span>
-        <div class="seg">
+        <div class="seg hide-sm">
+          <span class="muted">Tampilan:</span>
           <button :class="{ on: ui.cols === 1 }" @click="ui.cols = 1">1 kolom</button>
           <button :class="{ on: ui.cols === 3 }" @click="ui.cols = 3">3 kolom</button>
         </div>
@@ -371,7 +395,7 @@ function downloadMin() {
         </label>
       </div>
 
-      <!-- download -->
+      <!-- download hasil filter -->
       <div class="toolbar">
         <span class="muted">Download hasil filter:</span>
         <button class="btn primary" :disabled="!filtered.length" @click="downloadFull">
@@ -382,6 +406,17 @@ function downloadMin() {
         </button>
         <label class="chk">
           <input v-model="withProdi" type="checkbox" />
+          sertakan nama pendidikan (ringkas)
+        </label>
+      </div>
+
+      <!-- download berbintang -->
+      <div v-if="starredItems.length" class="toolbar">
+        <span class="muted">Download berbintang ({{ starredItems.length }}):</span>
+        <button class="btn primary" @click="downloadStarFull">Lengkap (JSON)</button>
+        <button class="btn" @click="downloadStarMin">Ringkas (JSON)</button>
+        <label class="chk">
+          <input v-model="withProdiStar" type="checkbox" />
           sertakan nama pendidikan (ringkas)
         </label>
       </div>

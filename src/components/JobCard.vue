@@ -55,7 +55,6 @@ const prodiList = computed(() => {
       <div class="kv"><b>Jobdesc</b><span>{{ item.jobdesc }}</span></div>
       <div class="kv"><b>Penghasilan min</b><span>{{ rp(item.penghasilan_min) }}</span></div>
       <div class="kv"><b>Penghasilan max</b><span>{{ rp(item.penghasilan_max) }}</span></div>
-      <div class="kv"><b>is_disabilitas</b><span>{{ item.is_disabilitas ?? '-' }}</span></div>
 
       <Accordion
         title="Nama pendidikan"

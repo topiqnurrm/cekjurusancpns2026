@@ -14,8 +14,6 @@ const ev = computed(() => events.find((e) => e.slug === props.slug))
 const rows = shallowRef([])
 const loading = ref(true)
 const source = ref('')
-const savedAt = ref(null)
-const formatTime = (t) => (t ? new Date(t).toLocaleString('id-ID') : '-')
 const error = ref('')
 
 // ---------- state filter ----------
@@ -44,6 +42,7 @@ function loadPrefs() {
 const saved = loadPrefs()
 const ui = reactive({
   cols: saved.cols === 1 ? 1 : 3,
+  openProdi: saved.openProdi !== false, // default: terbuka otomatis
 })
 watch(ui, (v) => {
   try {
@@ -60,18 +59,9 @@ const { ids: starIds, set: starSet, toggle: toggleStar } = useStars(props.slug)
 onMounted(async () => {
   try {
     if (ev.value) {
-      const apply = (data) => {
-        rows.value = data.rows
-        source.value = data.source
-        savedAt.value = data.savedAt
-      }
-      const res = await loadEvent(ev.value, (data) => {
-        apply(data)
-        if (!eventNames.value.includes(evName.value)) {
-          evName.value = eventNames.value[0] || ''
-        }
-      })
-      apply(res)
+      const res = await loadEvent(ev.value)
+      rows.value = res.rows
+      source.value = res.source
       const names = eventNames.value
       evName.value = names.includes(ev.value.namaEvent) ? ev.value.namaEvent : names[0] || ''
     }
@@ -208,7 +198,11 @@ const filtered = computed(() => {
   )
 })
 
-// Instansi -> jenis formasi -> daftar kartu
+// ---------- pengurutan: formasi terbanyak di paling awal ----------
+const num = (v) => Number(v) || 0
+const sumJumlah = (list) => list.reduce((s, r) => s + num(r.jumlah), 0)
+
+// Instansi -> jenis formasi -> daftar kartu (semua urut jumlah formasi terbanyak)
 const groups = computed(() => {
   const byInstansi = new Map()
   for (const r of filtered.value) {
@@ -221,21 +215,35 @@ const groups = computed(() => {
     if (!jm.has(k)) jm.set(k, [])
     jm.get(k).push(r)
   }
+
   return [...byInstansi.entries()]
     .map(([name, jm]) => {
       const sections = [...jm.entries()]
-        .map(([label, items]) => ({ label, items }))
-        .sort((a, b) => b.items.length - a.items.length)
+        .map(([label, list]) => ({
+          label,
+          total: sumJumlah(list),
+          // kartu di dalam jenis: jumlah terbanyak dulu
+          items: [...list].sort(
+            (a, b) =>
+              num(b.jumlah) - num(a.jumlah) ||
+              (a.nama_jabatan || '').localeCompare(b.nama_jabatan || '')
+          ),
+        }))
+        // jenis formasi: total jumlah terbanyak dulu
+        .sort((a, b) => b.total - a.total || a.label.localeCompare(b.label))
+
       return {
         instansi: name,
         count: sections.reduce((s, x) => s + x.items.length, 0),
+        total: sections.reduce((s, x) => s + x.total, 0),
         sections,
       }
     })
-    .sort((a, b) => b.count - a.count)
+    // instansi: total jumlah formasi terbanyak dulu
+    .sort((a, b) => b.total - a.total || a.instansi.localeCompare(b.instansi))
 })
 
-// ---------- berbintang (terbaru di kiri atas) ----------
+// ---------- berbintang (terbaru di kiri atas, tidak diurutkan ulang) ----------
 const byId = computed(() => new Map(rows.value.map((r) => [r.id, r])))
 const starredItems = computed(() =>
   starIds.value.map((id) => byId.value.get(id)).filter(Boolean)
@@ -340,21 +348,19 @@ const downloadStarMin = () =>
   </div>
 
   <template v-if="ev">
-    <p v-if="error" class="alert-error">{{ error }}</p>
+    <div v-if="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Memuat data formasi…</p>
+    </div>
+    <p v-else-if="error" class="alert-error">{{ error }}</p>
 
     <template v-else>
-      <p v-if="!loading" class="source" :class="source">
+      <p class="source" :class="source">
         <template v-if="source === 'api'">
-          ✅ Data dari API resmi BKN (diambil {{ formatTime(savedAt) }})
-        </template>
-        <template v-else-if="source === 'cache'">
-          🔄 Data tersimpan ({{ formatTime(savedAt) }}). Memeriksa pembaruan…
-        </template>
-        <template v-else-if="source === 'stale'">
-          ⚠️ Gagal memperbarui. Memakai data tersimpan ({{ formatTime(savedAt) }}).
+          ✅ Sumber data: API BKN (api-rekrutmen.bkn.go.id)
         </template>
         <template v-else>
-          ⚠️ Data resmi BKN sedang bermasalah. Memakai data backup (bisa tidak terbaru).
+          ⚠️ API BKN sedang bermasalah. Memakai data backup (bisa tidak terbaru).
         </template>
       </p>
 
@@ -464,10 +470,10 @@ const downloadStarMin = () =>
       <section class="results-head">
         <h2 class="step-title"><span class="step">3</span> Hasil</h2>
         <div class="results-bar">
-          <span v-if="loading" class="muted">Memuat data…</span>
-          <span v-else-if="active" class="count">
+          <span v-if="active" class="count">
             <strong>{{ filtered.length }}</strong> formasi di
             <strong>{{ groups.length }}</strong> instansi
+            <span class="muted">· diurutkan dari jumlah formasi terbanyak</span>
           </span>
           <span v-else class="muted">Belum ada pencarian.</span>
           <span class="spacer"></span>
@@ -485,6 +491,10 @@ const downloadStarMin = () =>
               <button :class="{ on: ui.cols === 1 }" @click="ui.cols = 1">1 kolom</button>
               <button :class="{ on: ui.cols === 3 }" @click="ui.cols = 3">3 kolom</button>
             </div>
+            <label class="chk">
+              <input v-model="ui.openProdi" type="checkbox" />
+              Buka daftar pendidikan otomatis
+            </label>
           </div>
 
           <div class="toolbar">
@@ -507,14 +517,8 @@ const downloadStarMin = () =>
         </div>
       </details>
 
-      <!-- sedang memuat -->
-      <div v-if="loading" class="loading">
-        <div class="spinner"></div>
-        <p>Memuat data formasi… kamu sudah bisa mengetik jurusan.</p>
-      </div>
-
       <!-- belum mencari -->
-      <div v-else-if="!active" class="empty">
+      <div v-if="!active" class="empty">
         <div class="empty-ico">👆</div>
         <h3>Mulai dari mengetik jurusan</h3>
         <p>
